@@ -1,0 +1,13 @@
+{
+  "name": "نغمة XR للآيفون",
+  "short_name": "نغمة XR",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090e24",
+  "theme_color": "#0b1028",
+  "icons": [
+    { "src": "assets/app-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

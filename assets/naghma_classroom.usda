@@ -1,0 +1,296 @@
+#usda 1.0
+(
+    defaultPrim = "Root"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Root" (
+    kind = "component"
+)
+{
+    def Scope "Looks"
+    {
+        def Material "Skin"
+        {
+            token outputs:surface.connect = </Root/Looks/Skin/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.98, 0.66, 0.49)
+                float inputs:roughness = 0.42
+                token outputs:surface
+            }
+        }
+        def Material "Hair"
+        {
+            token outputs:surface.connect = </Root/Looks/Hair/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.20, 0.15, 0.34)
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+        def Material "Shirt"
+        {
+            token outputs:surface.connect = </Root/Looks/Shirt/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.12, 0.77, 0.79)
+                float inputs:roughness = 0.32
+                token outputs:surface
+            }
+        }
+        def Material "Gold"
+        {
+            token outputs:surface.connect = </Root/Looks/Gold/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (1.0, 0.78, 0.30)
+                float inputs:metallic = 0.18
+                float inputs:roughness = 0.3
+                token outputs:surface
+            }
+        }
+        def Material "Blue"
+        {
+            token outputs:surface.connect = </Root/Looks/Blue/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.45, 0.83, 0.98)
+                float inputs:roughness = 0.28
+                token outputs:surface
+            }
+        }
+        def Material "Pink"
+        {
+            token outputs:surface.connect = </Root/Looks/Pink/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (1.0, 0.43, 0.68)
+                float inputs:roughness = 0.3
+                token outputs:surface
+            }
+        }
+        def Material "Green"
+        {
+            token outputs:surface.connect = </Root/Looks/Green/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.48, 0.88, 0.66)
+                float inputs:roughness = 0.3
+                token outputs:surface
+            }
+        }
+    }
+
+    def Xform "Teacher"
+    {
+        def Sphere "Body"
+        {
+            double radius = 0.40
+            float3 xformOp:scale = (0.72, 1.0, 0.54)
+            double3 xformOp:translate = (-0.86, 0.48, 0.0)
+            uniform token[] xformOpOrder = ["xformOp:scale", "xformOp:translate"]
+            rel material:binding = </Root/Looks/Shirt>
+        }
+        def Sphere "Head"
+        {
+            double radius = 0.255
+            double3 xformOp:translate = (-0.86, 1.18, 0.0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+            rel material:binding = </Root/Looks/Skin>
+        }
+        def Sphere "Hair"
+        {
+            double radius = 0.275
+            float3 xformOp:scale = (1.0, 0.52, 0.92)
+            double3 xformOp:translate = (-0.86, 1.37, -0.035)
+            uniform token[] xformOpOrder = ["xformOp:scale", "xformOp:translate"]
+            rel material:binding = </Root/Looks/Hair>
+        }
+        def Sphere "LeftEyeWhite"
+        {
+            double radius = 0.038
+            double3 xformOp:translate = (-0.955, 1.20, 0.238)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+            rel material:binding = </Root/Looks/Blue>
+        }
+        def Sphere "RightEyeWhite"
+        {
+            double radius = 0.038
+            double3 xformOp:translate = (-0.765, 1.20, 0.238)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+            rel material:binding = </Root/Looks/Blue>
+        }
+        def Sphere "LeftEye"
+        {
+            double radius = 0.019
+            double3 xformOp:translate = (-0.955, 1.20, 0.272)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+            rel material:binding = </Root/Looks/Hair>
+        }
+        def Sphere "RightEye"
+        {
+            double radius = 0.019
+            double3 xformOp:translate = (-0.765, 1.20, 0.272)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+            rel material:binding = </Root/Looks/Hair>
+        }
+        def Cylinder "HatBrim"
+        {
+            double radius = 0.31
+            double height = 0.055
+            token axis = "Y"
+            double3 xformOp:translate = (-0.86, 1.47, 0.0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+            rel material:binding = </Root/Looks/Gold>
+        }
+        def Cylinder "HatTop"
+        {
+            double radius = 0.205
+            double height = 0.18
+            token axis = "Y"
+            double3 xformOp:translate = (-0.86, 1.57, 0.0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+            rel material:binding = </Root/Looks/Gold>
+        }
+    }
+
+    def Xform "MusicStaff"
+    {
+        def Cube "StaffLine0"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.75, 0.012, 0.012)
+            double3 xformOp:translate = (0.42, 0.62, 0.0)
+            uniform token[] xformOpOrder = ["xformOp:scale", "xformOp:translate"]
+            rel material:binding = </Root/Looks/Blue>
+        }
+        def Cube "StaffLine1"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.75, 0.012, 0.012)
+            double3 xformOp:translate = (0.42, 0.74, 0.0)
+            uniform token[] xformOpOrder = ["xformOp:scale", "xformOp:translate"]
+            rel material:binding = </Root/Looks/Blue>
+        }
+        def Cube "StaffLine2"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.75, 0.012, 0.012)
+            double3 xformOp:translate = (0.42, 0.86, 0.0)
+            uniform token[] xformOpOrder = ["xformOp:scale", "xformOp:translate"]
+            rel material:binding = </Root/Looks/Blue>
+        }
+        def Cube "StaffLine3"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.75, 0.012, 0.012)
+            double3 xformOp:translate = (0.42, 0.98, 0.0)
+            uniform token[] xformOpOrder = ["xformOp:scale", "xformOp:translate"]
+            rel material:binding = </Root/Looks/Blue>
+        }
+        def Cube "StaffLine4"
+        {
+            double size = 1
+            float3 xformOp:scale = (1.75, 0.012, 0.012)
+            double3 xformOp:translate = (0.42, 1.10, 0.0)
+            uniform token[] xformOpOrder = ["xformOp:scale", "xformOp:translate"]
+            rel material:binding = </Root/Looks/Blue>
+        }
+
+        def Sphere "NoteMi"
+        {
+            double radius = 0.09
+            float3 xformOp:scale = (1.25, 0.72, 0.55)
+            double3 xformOp:translate = (-0.24, 0.62, 0.04)
+            uniform token[] xformOpOrder = ["xformOp:scale", "xformOp:translate"]
+            rel material:binding = </Root/Looks/Pink>
+        }
+        def Cylinder "StemMi"
+        {
+            double radius = 0.012
+            double height = 0.30
+            token axis = "Y"
+            double3 xformOp:translate = (-0.13, 0.76, 0.04)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+            rel material:binding = </Root/Looks/Pink>
+        }
+        def Sphere "NoteFa"
+        {
+            double radius = 0.09
+            float3 xformOp:scale = (1.25, 0.72, 0.55)
+            double3 xformOp:translate = (0.14, 0.74, 0.04)
+            uniform token[] xformOpOrder = ["xformOp:scale", "xformOp:translate"]
+            rel material:binding = </Root/Looks/Green>
+        }
+        def Cylinder "StemFa"
+        {
+            double radius = 0.012
+            double height = 0.30
+            token axis = "Y"
+            double3 xformOp:translate = (0.25, 0.88, 0.04)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+            rel material:binding = </Root/Looks/Green>
+        }
+        def Sphere "NoteSol"
+        {
+            double radius = 0.09
+            float3 xformOp:scale = (1.25, 0.72, 0.55)
+            double3 xformOp:translate = (0.52, 0.86, 0.04)
+            uniform token[] xformOpOrder = ["xformOp:scale", "xformOp:translate"]
+            rel material:binding = </Root/Looks/Gold>
+        }
+        def Cylinder "StemSol"
+        {
+            double radius = 0.012
+            double height = 0.30
+            token axis = "Y"
+            double3 xformOp:translate = (0.63, 1.00, 0.04)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+            rel material:binding = </Root/Looks/Gold>
+        }
+        def Sphere "NoteLa"
+        {
+            double radius = 0.09
+            float3 xformOp:scale = (1.25, 0.72, 0.55)
+            double3 xformOp:translate = (0.90, 0.98, 0.04)
+            uniform token[] xformOpOrder = ["xformOp:scale", "xformOp:translate"]
+            rel material:binding = </Root/Looks/Blue>
+        }
+        def Cylinder "StemLa"
+        {
+            double radius = 0.012
+            double height = 0.30
+            token axis = "Y"
+            double3 xformOp:translate = (1.01, 1.12, 0.04)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+            rel material:binding = </Root/Looks/Blue>
+        }
+        def Sphere "NoteSi"
+        {
+            double radius = 0.09
+            float3 xformOp:scale = (1.25, 0.72, 0.55)
+            double3 xformOp:translate = (1.28, 1.10, 0.04)
+            uniform token[] xformOpOrder = ["xformOp:scale", "xformOp:translate"]
+            rel material:binding = </Root/Looks/Pink>
+        }
+        def Cylinder "StemSi"
+        {
+            double radius = 0.012
+            double height = 0.30
+            token axis = "Y"
+            double3 xformOp:translate = (1.39, 1.24, 0.04)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+            rel material:binding = </Root/Looks/Pink>
+        }
+    }
+}

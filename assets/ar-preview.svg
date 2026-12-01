@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="260" viewBox="0 0 760 260">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#142b59"/><stop offset="1" stop-color="#25194e"/></linearGradient>
+  <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#63f0e8"/><stop offset="1" stop-color="#5278ed"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#72e8ff" stop-opacity=".35"/><stop offset="1" stop-color="#72e8ff" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="760" height="260" rx="28" fill="url(#bg)"/>
+<circle cx="560" cy="115" r="180" fill="url(#glow)"/>
+<g fill="none" stroke="#9beaff" stroke-width="4" opacity=".72">
+  <path d="M270 90H690M270 113H690M270 136H690M270 159H690M270 182H690"/>
+</g>
+<g fill="#ffda73" stroke="#fff0b4" stroke-width="2">
+  <ellipse cx="395" cy="159" rx="13" ry="9" transform="rotate(-18 395 159)"/><path d="M407 158V98" stroke="#ffda73" stroke-width="5"/>
+  <ellipse cx="480" cy="136" rx="13" ry="9" transform="rotate(-18 480 136)"/><path d="M492 135V75" stroke="#ffda73" stroke-width="5"/>
+  <ellipse cx="575" cy="113" rx="13" ry="9" transform="rotate(-18 575 113)"/><path d="M587 112V52" stroke="#ffda73" stroke-width="5"/>
+</g>
+<g transform="translate(92 35)">
+  <ellipse cx="82" cy="183" rx="68" ry="21" fill="#0b1534" opacity=".7"/>
+  <path d="M32 136Q82 105 132 136L151 196H13Z" fill="url(#shirt)" stroke="#8afff4" stroke-width="3"/>
+  <ellipse cx="82" cy="89" rx="49" ry="55" fill="#ffc89f" stroke="#ffe2c5" stroke-width="3"/>
+  <path d="M35 75Q29 18 86 18Q140 20 131 82Q111 50 78 51Q55 48 35 75Z" fill="#40305f"/>
+  <circle cx="65" cy="92" r="6" fill="#28234a"/><circle cx="101" cy="92" r="6" fill="#28234a"/>
+  <path d="M66 113Q82 127 99 113" fill="none" stroke="#a85464" stroke-width="5" stroke-linecap="round"/>
+  <path d="M34 42Q81 3 132 42L126 54H40Z" fill="#ffd66e" stroke="#fff0b4" stroke-width="3"/>
+  <rect x="77" y="8" width="12" height="18" rx="4" fill="#ffd66e"/>
+</g>
+<text x="300" y="47" fill="#f4fbff" font-family="Arial,sans-serif" font-size="22" font-weight="700">NAGHMA XR · iPHONE AR</text>
+<text x="300" y="225" fill="#b9d6f6" font-family="Arial,sans-serif" font-size="17">عم نغمة والمدرج الموسيقي في غرفتك</text>
+</svg>
